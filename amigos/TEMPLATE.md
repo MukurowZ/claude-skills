@@ -4,9 +4,11 @@
 
 ## Open Questions
 
-Parked GAPs. Unresolved on purpose; do not block sign-off. Whoever consumes this spec next should read these first. Shape: `- [ ] <id or ASSUMED> — <question> — <why parked>`.
+Parked GAPs. Unresolved on purpose; do not block sign-off. Whoever consumes this spec next should read these first. Shape: `- [ ] <id | ASSUMED | CONFLICT> — <question> — <P0-P3> · blocks: <Dev | Test | Release | nothing> · owner: <role> — <why parked>`.
 
 _None parked yet._
+
+**Readiness** _(set at sign-off: Ready / Ready with conditions / Not ready)_: Development - <pending> · Test Design - <pending>
 
 ---
 

@@ -44,6 +44,7 @@ Search **all** of these and collect every candidate - do not stop at the first h
 2. `docs/superpowers/specs/` - any file whose slug plausibly matches the topic. **Dates differ and slugs drift**: `ls` the directory and read the slugs; do not only probe today's exact path
 3. `docs/superpowers/plans/` - a plan for this topic
 4. This session's history - a brainstorm or grill that produced conclusions but no file
+5. A `qa-requirement-review` register or `qa-test-design` draft for this topic (knowledge-vault effort folder, or `docs/qa/`) - evidence, never a spec. Its open GAPs enter Open Questions keeping their `G-` ids; its `R-` ids may be cited in areas 7-8
 
 Then classify:
 
@@ -163,6 +164,8 @@ Opening set: **topic** / **who hurts today** / **observable symptom** / **what "
 
 Present the draft and ask only about what you could not fill or are unsure of. Correcting a wrong draft is faster than answering a blind question. When adopting, most of this set is already answered - do not re-ask it.
 
+**Sources that disagree are not yours to reconcile.** When the spec, a ticket, a PRD, an ADR or a requirement register state different values for the same thing, never pick one - not by date, not by which looks newer. Park a `CONFLICT` entry in Open Questions quoting both with their source. A source that merely *omits* a rule another states is not a conflict; whether that rule applies is an ordinary question. Code and running behaviour describe what the system *is*, never what it *should* do.
+
 ### When the user is unreachable
 
 The confirm step is mandatory but **not blocking**.
@@ -198,7 +201,11 @@ Greenfield: literal headings - see TEMPLATE.md. Adopted: Coverage Map rows, sati
 
 **Area 9 is the only conditional area.** Omit it only by writing `N/A because <reason>`. Silent omission is indistinguishable from forgetting.
 
-**Open Questions entry shape:** `- [ ] <id or ASSUMED> — <question> — <why parked>`. The id is the join to the review record.
+**Open Questions entry shape:** `- [ ] <id | ASSUMED | CONFLICT> — <question> — <P0-P3> · blocks: <Dev | Test | Release | nothing> · owner: <role> — <why parked>`. The id is the join to the review record.
+
+- **Priority** ranks risk, not spec defect (that is BLOCKER/GAP/NIT): `P0` core behaviour undecidable or money/data/access at risk if guessed · `P1` likely wrong build or heavy rework · `P2` secondary path, settle before delivery · `P3` can settle later. Don't make every unknown a P0.
+- **Blocks** says which next step cannot start until it is answered - the consumer reads this first.
+- **Owner** is whoever owns that *kind* of decision - PO/BA (rules, scope), Design (states, copy), Tech lead (NFR numbers), Dev lead (failure semantics, data), QA lead (test data, environments) - not "the user" by default.
 
 ## Gates
 
@@ -315,11 +322,14 @@ Sign-off is blocked while any **coverage area** still reads `TBD`, `THIN`, or `M
 
 It is **not** blocked by Open Questions. A parked GAP is not a `TBD`: a `TBD` is an area nobody has written, a GAP is a fork someone deliberately left open. GAPs are the highest-value signal for whoever consumes this spec next.
 
+Signed-off still states readiness, **separately for Development and Test Design**, under Open Questions: `Ready` (no open entry blocks that step) / `Ready with conditions` (what can start, which ids the rest wait on) / `Not ready` (an open P0 blocks its main flow). Signed-off with every P0 open is a spec nobody can build from - say so, don't bury it.
+
 **Adoption invariant check** (adopted docs only), before commit: diff the spec against the pristine copy from Step 2. **Every non-blank original line must be present - verbatim, or struck with a row citation.** Count them and say so: *"68/68 original lines present (3 struck, all cited)."* Fewer than all: you deleted something - restore it. A commit hook reformatting the file afterwards is not a violation; run the check before committing.
 
 Then commit **both files in one commit** and offer the successors:
 
 - `superpowers:writing-plans` - implementation plan
+- `qa-test-design` - draft BDD test cases from areas 7-8 and the confirmed rules
 - `to-issues` - tracer-bullet issues on the tracker
 - `to-prd` - PRD
 - stop here
@@ -343,6 +353,9 @@ Do not auto-invoke. This spec feeds all three.
 - Asking conflicting findings piecemeal instead of once, both quoted
 - Resolving an amigo-vs-amigo conflict yourself when the table says escalate
 - Parking gate questions as GAPs because the user said "just go" while sitting right there
+- Picking one side of a source-vs-source conflict ("the ticket is newer") instead of parking a `CONFLICT`
+- An Open Questions entry with no priority, blocks, or owner
+- One readiness verdict for Dev and Test Design together
 - Firing QA or Ops before area 5 exists
 - Passing session history into an amigo prompt
 - Asking the user something the repo answers
