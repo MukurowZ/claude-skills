@@ -86,6 +86,6 @@ console.log(`\n${skills.length} skill(s) processed (${copyMode ? 'copy' : 'symli
 const claudeMd = path.join(os.homedir(), '.claude', 'CLAUDE.md');
 let claudeMdText = '';
 try { claudeMdText = fs.readFileSync(claudeMd, 'utf8'); } catch { /* no global CLAUDE.md yet */ }
-if (!claudeMdText.includes('<!-- design-views:rule -->')) {
+if (!['design-views:rule', 'qa-review:rule'].every((m) => claudeMdText.includes(`<!-- ${m} -->`))) {
   console.log('\nOne-time setup pending: in Claude Code run /setup-claude-skills');
 }

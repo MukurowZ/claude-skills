@@ -88,6 +88,10 @@ Edit the register in place. **Keep every R- and G-id.** GAP status: `Open` → `
 
 Offer, do not auto-invoke: `qa-test-design` (once Test Design is at least *Ready with conditions*), `amigos` (to harden the dev-side design spec - it picks up this register as evidence), `superpowers:writing-plans`.
 
+## Setup (once per device)
+
+The rule that runs this review automatically after `superpowers:brainstorming`, `amigos`, wayfinder, `to-prd` and `shaping` lives in `~/.claude/CLAUDE.md` (block in `claude-md-rule.md` here). On load, if that file has no `<!-- qa-review:rule -->` marker, tell the user once per session: **run `/setup-claude-skills`**. Never write that file from this skill.
+
 ## Red flags - stop and correct
 
 - "Default unless you object" / "we'll proceed on…" - that is `Proposed`, not decided

@@ -1,6 +1,6 @@
 ---
 name: setup-claude-skills
-description: "Set up this device for the claude-skills package: locate or create the knowledge vault, and install the design-views rule into the global ~/.claude/CLAUDE.md. Run once per device after install, and again after an upgrade that changes a rule."
+description: "Set up this device for the claude-skills package: locate or create the knowledge vault, and install the design-views and qa-review rules into the global ~/.claude/CLAUDE.md. Run once per device after install, and again after an upgrade that changes a rule."
 disable-model-invocation: true
 ---
 
@@ -20,6 +20,7 @@ installed is skipped silently.
 |---|---|---|
 | Vault | `node ../knowledge-vault/vault.js locate`, run from the session's cwd → a path, or "no vault found" (it only refreshes its own cache `~/.claude/vault-path`) | A |
 | Design-views rule | does `~/.claude/CLAUDE.md` exist; does it contain `<!-- design-views:rule -->`; does the text from that marker through `<!-- /design-views:rule -->` equal `../design-views/claude-md-rule.md` (markers included, trailing whitespace ignored) | B |
+| QA-review rule | same check as the design-views rule, with marker `qa-review:rule` and `../qa-requirement-review/claude-md-rule.md` | C |
 | Vault redirect section | a heading in `~/.claude/CLAUDE.md` whose title mentions a vault or planning artifacts; it ends at the next heading of the same or higher level. Unsure → ask where | B placement |
 
 ## 2. Present
@@ -59,10 +60,18 @@ get overwritten on update, so they learn about design views from this global rul
 The user may edit the block before writing; a later run will then show `outdated` — that's
 expected, and "keep mine" answers it.
 
+**C. QA-review rule in `~/.claude/CLAUDE.md`** (needs `qa-requirement-review`)
+
+Makes `qa-requirement-review` (then `qa-test-design`) run after brainstorming / amigos /
+wayfinder / to-prd / shaping finish a spec, before any plan or code. Same states and questions as
+B, using `../qa-requirement-review/claude-md-rule.md`. Placement: right after the design-views
+block if present, else where B would go. Worth saying when asking: it adds a review step (≤5
+questions) between every finished spec and its plan — the user may prefer to invoke it by hand.
+
 ## 4. Write
 
 - Only sections the user said yes to.
-- B: `claude-md-rule.md` already starts and ends with its markers — insert its text as-is (no
+- B, C: each `claude-md-rule.md` already starts and ends with its markers — insert its text as-is (no
   extra markers), with one blank line before and after it. If a marked block exists, replace from start marker to end marker in place —
   never a second copy, never touch text outside the markers.
 

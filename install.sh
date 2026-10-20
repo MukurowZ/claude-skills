@@ -30,7 +30,8 @@ find "$REPO" -name SKILL.md -not -path "$REPO/.*" -not -path '*/node_modules/*' 
 done
 
 # Per-device config is never written here — /setup-claude-skills asks first. Nudge if undone.
-if ! grep -qs '<!-- design-views:rule -->' "$HOME/.claude/CLAUDE.md"; then
+if ! grep -qs '<!-- design-views:rule -->' "$HOME/.claude/CLAUDE.md" \
+  || ! grep -qs '<!-- qa-review:rule -->' "$HOME/.claude/CLAUDE.md"; then
   echo
   echo "One-time setup pending: in Claude Code run /setup-claude-skills"
 fi

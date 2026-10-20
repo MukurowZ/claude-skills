@@ -13,10 +13,10 @@ its own repo so it syncs across every device.
 - **html-to-pug-vue** — convert HTML → Pug with Vue directive support.
 - **knowledge-vault** — bootstrap + resolve a centralized, namespaced planning-artifact vault shared across repos (`vault.js init|locate|resolve`); namespace isolation keeps unrelated clients apart.
 - **opus-worker-fable-advisor** — advisor skill.
-- **qa-requirement-review** — QA/BA requirement review before implementation: evidence-labelled (Confirmed / Assumption / Unknown / Proposed / Conflict) R-id breakdown, P0–P3 GAP register with blocks + owner, ≤5 first-round questions, Dev vs Test-Design readiness.
+- **qa-requirement-review** — QA/BA requirement review before implementation: evidence-labelled (Confirmed / Assumption / Unknown / Proposed / Conflict) R-id breakdown, P0–P3 GAP register with blocks + owner, ≤5 first-round questions, Dev vs Test-Design readiness. With the qa-review rule (via `/setup-claude-skills`) it runs automatically after brainstorming / amigos / wayfinder / to-prd / shaping finish a spec, before any plan or code.
 - **qa-test-design** — draft BDD test cases from a story/AC for human review: one behaviour per case, no invented expected results (blocked coverage instead), coverage matrix with an explicit denominator, always Draft / Not Run.
 - **react-classname-extract** — add a filename-derived semantic root `className` to every React component.
-- **setup-claude-skills** — `/setup-claude-skills`: one-time per-device setup (vault location, design-views rule in `~/.claude/CLAUDE.md`); explores, shows a draft, writes only on yes.
+- **setup-claude-skills** — `/setup-claude-skills`: one-time per-device setup (vault location, design-views + qa-review rules in `~/.claude/CLAUDE.md`); explores, shows a draft, writes only on yes.
 - **wayfinder-next** — spawn one background task chip per wayfinder ticket (`#RR-LNN-<short title>`), with run-counter allocation, blocker/claim validation, and self-contained kickoff prompts.
 
 ## Third-party skills (not vendored here — installed per-device, always latest)
