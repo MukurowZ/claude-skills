@@ -3,11 +3,14 @@ import sys
 import tempfile
 from pathlib import Path
 
-from kit import MARGIN, W, Deck, contrast, load_style, styles
+from kit import MARGIN, NUMERIC, W, Deck, contrast, load_style, styles
 
 out = Path(sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp())
 out.mkdir(parents=True, exist_ok=True)
 assert len(styles()) == 12, styles()
+
+assert all(map(NUMERIC.match, ("5", "-5", "$5", "-$5", "$-5", "($5)", "¥5", "₹5", "฿5", "€5", "£5", "~5%", "−₩5")))
+assert not any(map(NUMERIC.match, ("Q1", "- 5 items", "#1", "$", "")))
 
 
 def sample(name):

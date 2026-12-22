@@ -25,6 +25,8 @@ ROLES = {"bg": T.BACKGROUND_1, "text": T.TEXT_1, "surface": T.BACKGROUND_2, "mut
          "primary": T.ACCENT_1, "secondary": T.ACCENT_2, "accent": T.ACCENT_3}
 ALIGN = {"left": PP_ALIGN.LEFT, "center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT}
 ANCHOR = {"top": MSO_ANCHOR.TOP, "middle": MSO_ANCHOR.MIDDLE, "bottom": MSO_ANCHOR.BOTTOM}
+# A digit after an optional sign and currency symbol: 5, -$5, $-5, (¥5)
+NUMERIC = re.compile(r"[-−+±<>~(]?[$¢-¥฿\u20a0-\u20cf]?[-−]?\d")
 CHARTS = {"column": XL_CHART_TYPE.COLUMN_CLUSTERED, "bar": XL_CHART_TYPE.BAR_CLUSTERED,
           "line": XL_CHART_TYPE.LINE, "stacked": XL_CHART_TYPE.COLUMN_STACKED,
           "doughnut": XL_CHART_TYPE.DOUGHNUT}
@@ -229,14 +231,14 @@ class Deck:
         return sh
 
     def table(self, s, rows, x, y, w, row_h=0.45, col_w=None, size=14):
-        """rows[0] is the header. Columns whose body cells all start with a digit or sign are right-aligned."""
+        """rows[0] is the header. Columns whose body cells all start with a number or amount are right-aligned."""
         gf = s.shapes.add_table(len(rows), len(rows[0]), *map(Inches, (x, y, w, row_h * len(rows))))
         tbl = gf.table
         tbl.horz_banding = False
         gf._element.find(f".//{qn('a:tableStyleId')}").text = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}"  # no style, no grid
         for i, cw in enumerate(col_w or []):
             tbl.columns[i].width = Inches(cw)
-        numeric = [all(re.match(r"[-+±<>~฿$€£]?\d", str(r[c])) for r in rows[1:]) for c in range(len(rows[0]))]
+        numeric = [all(NUMERIC.match(str(r[c])) for r in rows[1:]) for c in range(len(rows[0]))]
         for r, row in enumerate(rows):
             for c, val in enumerate(row):
                 cell = tbl.cell(r, c)
