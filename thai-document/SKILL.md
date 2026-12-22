@@ -15,6 +15,11 @@ file, not its drafts or its "what still looks like AI" notes. For documents, the
 
 - **Never add or change facts.** No new dates, figures, claims, opinions or anecdotes to make text feel human.
 - **Keep the register.** Reports, proposals and board decks stay formal or semi-formal: no slang, no ครับ/ค่ะ/นะ.
+- **Casual only when the piece is casual** (a team party deck, a caption, an invitation to friends) or the user asks.
+  Then written-style Thai is the mistake: use spoken words, and pick one pronoun and one set of polite endings that fit
+  the speaker and the reader, and keep them throughout. Particles (นะ, สิ, เลย) go where someone would say them, not on
+  every line. Laughter (555), stretched vowels and strong slang (โคตร) only between friends; never กู/มึง unasked. If
+  the speaker's gender is unknown, write around ครับ/ค่ะ instead of guessing.
 - **Keep precise terms.** `อย่างมีนัยสำคัญ` stays when it reports a statistical test; legal wording, product names,
   quotations and stated uncertainty stay as they are.
 - **Keep useful structure.** Tables, lists and summary sections stay; cut only empty ones.
