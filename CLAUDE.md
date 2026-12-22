@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-Personal, cross-project Claude Code skills. Each top-level directory is one skill: a `SKILL.md` (required, loaded by the Skill tool) plus optional reference/template/example files the skill points to. Mostly a documentation/prompt repo with no build step; the exceptions are `bin/install.js` (the installer), `knowledge-vault/vault.js` and `power-point/scripts/*.py` — `npm test` runs the suites of the last two (`knowledge-vault/test.sh`, `power-point/test.sh`; the latter skips without python-pptx).
+Personal, cross-project Claude Code skills. Each top-level directory is one skill: a `SKILL.md` (required, loaded by the Skill tool) plus optional reference/template/example files the skill points to. Mostly a documentation/prompt repo with no build step; the exceptions are `bin/install.js` (the installer), `knowledge-vault/vault.js`, `power-point/scripts/*.py` and `adopt-skill/scan.js` — `npm test` runs the suites of the last three (`knowledge-vault/test.sh`, `power-point/test.sh`, `adopt-skill/test.js`; the power-point one skips without python-pptx).
 
 ## Commands
 
@@ -26,7 +26,7 @@ npm publish            # publish current working tree to npm as @mukurowz/claude
 
 1. Add/edit `<skill-name>/SKILL.md` (frontmatter: `name` + `description`; description drives when Claude auto-loads it — see any existing SKILL.md for the pattern of concrete triggers/symptoms).
 2. Put heavy reference material or reusable templates in sibling files under the skill dir (e.g. `amigos/TEMPLATE.md`, `amigos/references/*.md`), not inline in SKILL.md.
-   `knowledge-vault/` (`vault.js`, zero-dep Node) and `power-point/` (`scripts/`, Python + python-pptx) ship code and tests; run `npm test` before publishing whenever either changes. A new power-point style is one more `power-point/skills/<style>/SKILL.md`; update the count in `test_kit.py`.
+   `knowledge-vault/` (`vault.js`, zero-dep Node) and `power-point/` (`scripts/`, Python + python-pptx) ship code and tests, as does `adopt-skill/` (`scan.js`); run `npm test` before publishing whenever any of them changes. A new power-point style is one more `power-point/skills/<style>/SKILL.md`; update the count in `test_kit.py`.
    A skill that needs per-device config (a global CLAUDE.md rule, a vault path…) gets a section in `setup-claude-skills/SKILL.md` and tells the user to run `/setup-claude-skills`; installers never write that config, they only print a reminder.
 3. `git add`, commit.
 4. `./install.sh` locally to pick it up; other devices run `git pull && ./install.sh`.
@@ -34,6 +34,8 @@ npm publish            # publish current working tree to npm as @mukurowz/claude
 Skills that wrap `superpowers:*` skills (e.g. `amigos` builds on `superpowers:brainstorming`/`writing-plans` conventions, writing to `docs/superpowers/specs/`) assume that plugin is installed in the consuming project — this repo doesn't vendor it.
 
 ## Third-party skills — do not vendor
+
+Any outside skill goes through `adopt-skill` first. `thai-humanizer/` is the one unmodified copy (MIT, pinned commit in the README): don't edit it; put our own rules in `thai-document/`.
 
 Matt Pocock's skill set is intentionally **not** copied into this repo (would fork and go stale). It's installed/updated per-device via its own tool:
 

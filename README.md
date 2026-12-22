@@ -5,6 +5,7 @@ its own repo so it syncs across every device.
 
 ## Skills
 
+- **adopt-skill** — vet a third-party skill before installing it (malicious code, prompt injection, data theft, fraud, licence), keep only its best parts as your own skill, then symlink and push. Ships a read-only scanner.
 - **amigos** — four-perspective (BA/Dev/QA/Ops) adversarial spec review that hardens a draft into a 9-section design doc; Open Questions carry priority · blocks · owner, source conflicts are parked not picked.
 - **codebase-memory** — quick reference for the codebase-memory-mcp knowledge-graph tools (search_graph, trace_path, Cypher via query_graph); structural code queries in ~500 tokens instead of grep sweeps.
 - **create-branch** — branch named `<type>/<slug>` (conventional-commit types); pushes to its own same-name remote branch, never the base.
@@ -19,6 +20,8 @@ its own repo so it syncs across every device.
 - **qa-test-design** — draft BDD test cases from a story/AC for human review: one behaviour per case, no invented expected results (blocked coverage instead), coverage matrix with an explicit denominator, always Draft / Not Run.
 - **react-classname-extract** — add a filename-derived semantic root `className` to every React component.
 - **setup-claude-skills** — `/setup-claude-skills`: one-time per-device setup (vault location, design-views + qa-review rules in `~/.claude/CLAUDE.md`); explores, shows a draft, writes only on yes.
+- **thai-document** — runs by itself whenever a report, deck or document contains Thai: natural wording through `thai-humanizer` without touching facts or register, plus Thai font, spacing and line-break checks.
+- **thai-humanizer** — removes AI-sounding phrasing from Thai text. Unmodified copy of [citelogics-th/thai-humanizer](https://github.com/citelogics-th/thai-humanizer) at `17615e9` (MIT, licence included).
 - **wayfinder-next** — spawn one background task chip per wayfinder ticket (`#RR-LNN-<short title>`), with run-counter allocation, blocker/claim validation, and self-contained kickoff prompts.
 
 ## Third-party skills (not vendored here — installed per-device, always latest)

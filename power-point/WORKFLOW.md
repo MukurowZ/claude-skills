@@ -5,6 +5,8 @@ Output is a native .pptx: real titles, text, tables and charts the user can edit
 Needs `python-pptx`; rendering also needs `pymupdf` and either LibreOffice or PowerPoint on macOS. If one is
 missing, name it and ask before installing.
 
+**Any Thai text in the deck?** Load the `thai-document` skill first, if installed, and follow it through every step.
+
 ## 1. Outline
 
 Settle audience, goal and length from the request; ask only if a wrong guess would waste the deck. Write one line
