@@ -20,7 +20,8 @@ git -c core.symlinks=false -c core.hooksPath=/dev/null clone --depth 1 <url> <ne
 ```
 
 No submodules, no `npx`, no `npm install`, no installer script. For npm use `npm pack <name> --ignore-scripts` and
-unpack it. Record the commit or version: that exact copy is what gets audited and used. If the link or paste does
+unpack it. Record the commit or version, then delete the clone's
+`.git` folder, which the scanner does not read: that exact copy is what gets audited and used. If the link or paste does
 not identify the source, ask for it; never substitute a similarly named one.
 
 ## 2. Audit
