@@ -13,6 +13,7 @@ its own repo so it syncs across every device.
 - **html-to-pug-vue** — convert HTML → Pug with Vue directive support.
 - **knowledge-vault** — bootstrap + resolve a centralized, namespaced planning-artifact vault shared across repos (`vault.js init|locate|resolve`); namespace isolation keeps unrelated clients apart.
 - **opus-worker-fable-advisor** — advisor skill.
+- **principal-solution-architect** — read-only, evidence-based production-readiness review of a whole system: C4 diagrams, FMEA, P0–P3 risk register, fix interaction audit, go/no-go verdict and roadmap; 15 Markdown docs in Thai, written to the vault.
 - **qa-requirement-review** — QA/BA requirement review before implementation: evidence-labelled (Confirmed / Assumption / Unknown / Proposed / Conflict) R-id breakdown, P0–P3 GAP register with blocks + owner, ≤5 first-round questions, Dev vs Test-Design readiness. With the qa-review rule (via `/setup-claude-skills`) it runs automatically after brainstorming / amigos / wayfinder / to-prd / shaping finish a spec, before any plan or code.
 - **qa-test-design** — draft BDD test cases from a story/AC for human review: one behaviour per case, no invented expected results (blocked coverage instead), coverage matrix with an explicit denominator, always Draft / Not Run.
 - **react-classname-extract** — add a filename-derived semantic root `className` to every React component.
