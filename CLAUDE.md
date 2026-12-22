@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-Personal, cross-project Claude Code skills. Each top-level directory is one skill: a `SKILL.md` (required, loaded by the Skill tool) plus optional reference/template/example files the skill points to. Mostly a documentation/prompt repo with no build step; the exceptions are `bin/install.js` (the installer) and `knowledge-vault/vault.js` (the one skill that ships code) — `npm test` runs the latter's suite (`knowledge-vault/test.sh`).
+Personal, cross-project Claude Code skills. Each top-level directory is one skill: a `SKILL.md` (required, loaded by the Skill tool) plus optional reference/template/example files the skill points to. Mostly a documentation/prompt repo with no build step; the exceptions are `bin/install.js` (the installer), `knowledge-vault/vault.js` and `power-point/scripts/*.py` — `npm test` runs the suites of the last two (`knowledge-vault/test.sh`, `power-point/test.sh`; the latter skips without python-pptx).
 
 ## Commands
 
@@ -16,6 +16,8 @@ npm publish            # publish current working tree to npm as @mukurowz/claude
 
 `install.sh` walks the repo for any `SKILL.md` (recursive, arbitrary depth) and symlinks its parent dir into `~/.claude/skills/<dirname>`. It refuses to clobber a name that's a real (non-symlink) file/dir there, or a symlink pointing outside this repo (e.g. a skill managed by a different installer) — it just skips and logs those.
 
+**Plugin folders:** a folder with `.claude-plugin/plugin.json` (today only `power-point/`) is installed whole, not skill by skill. Claude Code then loads its `skills/<x>/SKILL.md` as `/<folder>:<x>`. Use this only when a family of skills shares code or a workflow.
+
 `bin/install.js` is the same logic in Node and is the package's `bin` + `postinstall` entry, so `npx @mukurowz/claude-skills` installs everything automatically. It symlinks when run from a checkout, but **copies** (with a `.installed-by-claude-skills` marker file per dir) when it detects it's running from `node_modules`/the npx cache, because the cache can be pruned and symlinks into it would dangle. On re-run it only replaces dirs carrying that marker or symlinks pointing into this repo — real dirs owned by anything else are skipped. Keep the two installers behaviorally in sync when editing either.
 
 **`npm publish` packs the working tree as-is, not a git commit** (a `prepublishOnly` guard refuses a dirty tree; `.claude/` — where Claude Code worktrees live — is gitignored, which also keeps it out of the package) — uncommitted or untracked files under a skill dir go out to the public registry. Commit and verify `git status` is clean before publishing.
@@ -24,7 +26,7 @@ npm publish            # publish current working tree to npm as @mukurowz/claude
 
 1. Add/edit `<skill-name>/SKILL.md` (frontmatter: `name` + `description`; description drives when Claude auto-loads it — see any existing SKILL.md for the pattern of concrete triggers/symptoms).
 2. Put heavy reference material or reusable templates in sibling files under the skill dir (e.g. `amigos/TEMPLATE.md`, `amigos/references/*.md`), not inline in SKILL.md.
-   `knowledge-vault/` is the one skill with code (`vault.js`, zero-dep Node) and tests (`npm test` → `knowledge-vault/test.sh`); run `npm test` before publishing whenever it changes.
+   `knowledge-vault/` (`vault.js`, zero-dep Node) and `power-point/` (`scripts/`, Python + python-pptx) ship code and tests; run `npm test` before publishing whenever either changes. A new power-point style is one more `power-point/skills/<style>/SKILL.md`; update the count in `test_kit.py`.
    A skill that needs per-device config (a global CLAUDE.md rule, a vault path…) gets a section in `setup-claude-skills/SKILL.md` and tells the user to run `/setup-claude-skills`; installers never write that config, they only print a reminder.
 3. `git add`, commit.
 4. `./install.sh` locally to pick it up; other devices run `git pull && ./install.sh`.

@@ -27,7 +27,8 @@ function findSkillDirs(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.isDirectory() && !SKIP_DIRS.has(entry.name) && !entry.name.startsWith('.')) {
       const sub = path.join(dir, entry.name);
-      if (fs.existsSync(path.join(sub, 'SKILL.md'))) out.push(sub);
+      // A folder with a plugin manifest (e.g. power-point/) installs whole: its nested skills load as <plugin>:<skill>.
+      if (['SKILL.md', '.claude-plugin/plugin.json'].some((f) => fs.existsSync(path.join(sub, f)))) out.push(sub);
       else findSkillDirs(sub, out);
     }
   }

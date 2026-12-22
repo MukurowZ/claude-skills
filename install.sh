@@ -12,6 +12,14 @@ mkdir -p "$DEST"
 # Skip what bin/install.js skips: hidden top-level dirs (.git, .claude/worktrees, …), node_modules, bin.
 find "$REPO" -name SKILL.md -not -path "$REPO/.*" -not -path '*/node_modules/*' -not -path "$REPO/bin/*" -print0 | while IFS= read -r -d '' skill; do
   dir="$(dirname "$skill")"
+  # A folder with a plugin manifest (e.g. power-point/) is linked whole: its nested skills load as <plugin>:<skill>.
+  up="$dir"
+  while [ "$up" != "$REPO" ]; do
+    [ -f "$up/.claude-plugin/plugin.json" ] && dir="$up"
+    up="$(dirname "$up")"
+  done
+  printf '%s\n' "$dir"
+done | sort -u | while IFS= read -r dir; do
   name="$(basename "$dir")"
   link="$DEST/$name"
 
